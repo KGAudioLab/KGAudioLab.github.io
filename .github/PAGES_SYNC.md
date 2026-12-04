@@ -1,0 +1,115 @@
+# Syncing the Valkgardr Pages repository
+
+`sync-valkgardr-pages.yml` copies the published `main` commit from
+`KGAudioLab/KGAudioLab.github.io` to `valkgardr/valkgardr.github.io` after GitHub's
+built-in **pages build and deployment** workflow completes successfully.
+It can also be run manually by `Xiaohan-Tian` from `main`.
+
+## What is synchronized
+
+The destination receives the same commit, all tracked files (including
+`kgstudio/`, `instvela/`, and `.github/`), and the history reachable from that
+commit. No site build or local folder modification is involved. Other branches,
+tags, repository settings, Actions secrets, and untracked local files are not
+copied. The source-repository check makes the copied sync workflow inert in the
+destination, so publishing the mirror cannot create a sync loop.
+
+The first push creates `main` in the empty destination. Later pushes are fast
+forwards or no-ops. No history is force-pushed or deleted. Keep the destination
+as a mirror: commits made only there will cause the sync to fail rather than
+silently overwrite them. An older publication finishing late cannot roll back a
+newer commit. Sync runs are serialized.
+
+## Create the fine-grained personal access token
+
+The token belongs to your personal GitHub account; its **resource owner** is the
+Valkgardr organization. Sign in as `Xiaohan-Tian`, with write access to the target
+repository.
+
+1. Open [fine-grained personal access tokens](https://github.com/settings/personal-access-tokens).
+   Choose **Generate new token**.
+2. Name it `Valkgardr Pages sync` and choose an expiration, such as 90 days
+   (subject to the organization's policy).
+3. Set **Resource owner** to `valkgardr`.
+4. Set **Repository access** to **Only select repositories**, then select only
+   `valkgardr.github.io`.
+5. Grant these **Repository permissions**:
+   - **Contents: Read and write** — push commits to `main`.
+   - **Workflows: Read and write** — the complete mirror includes files in
+     `.github/workflows/`.
+   - **Metadata: Read-only** — included automatically by GitHub.
+   Leave other permissions unselected. No Actions, Pages, Administration, or
+   organization permissions are required for this push.
+6. Generate the token. If approval is pending, a Valkgardr organization owner
+   must approve it under **Organization Settings → Personal access tokens →
+   Pending requests**. Owners' own requests are automatically approved.
+7. Copy the token directly into the source repository secret described below.
+   Do not put it in a file, Git remote, repository variable, or chat.
+
+If `valkgardr` is absent from the resource-owner selector, check your organization
+membership and its fine-grained token policy. Rotate the secret before expiration.
+
+[GitHub's token setup guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+and [permission reference](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens).
+
+## Store the secret in the source repository
+
+1. Open [source Actions secrets](https://github.com/KGAudioLab/KGAudioLab.github.io/settings/secrets/actions).
+2. Choose **New repository secret**.
+3. Name it **`VALKGARDR_PAGES_SYNC_TOKEN`** and paste the token as its value.
+
+The workflow exposes this encrypted Actions secret as the `SYNC_TOKEN`
+environment variable only in the push step. A shell variable on your laptop
+does not become available on a GitHub-hosted runner.
+
+[GitHub's Actions secrets guide](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+
+## Trigger and access restrictions
+
+- Automatic runs accept only successful runs from GitHub's built-in dynamic
+  Pages workflow, identified by its event and internal path, on this source
+  repository's `main`. A user-created workflow with the same display name does
+  not pass these checks. GitHub may attribute a legitimate Pages publish to the
+  user who caused it, so a bot username is not used as the trust check.
+- Manual runs require both `github.actor` and `github.triggering_actor` to be
+  `Xiaohan-Tian`, and the selected branch must be `main`.
+- Reruns of either the sync or the upstream Pages workflow require
+  `Xiaohan-Tian` as their triggering actor.
+- There are no push, pull-request, schedule, or repository-dispatch triggers.
+  The built-in source `GITHUB_TOKEN` has only `contents: read`.
+
+GitHub does not offer a per-user allowlist for the **Run workflow** button.
+Another user with write access can request a run, but the sync job will be
+**skipped** and will not access the token. Administrators or people who can change
+the workflow can change these checks; YAML cannot revoke their repository rights.
+
+For the restriction to remain enforceable, limit source repository administrator
+and bypass access to trusted owners. Protect `main` through **Settings → Rules →
+Rulesets** (or branch protection), require pull requests and Code Owner review,
+and do not grant other users bypass rights. The included `CODEOWNERS` assigns
+`.github/` to `Xiaohan-Tian`; it takes effect only when Code Owner review is
+required by the repository rules. Ensure the rules still permit your existing
+KGStudio publishing automation to update its generated files. Likewise, target
+branch rules must permit the token owner's normal fast-forward push.
+
+[GitHub's manual-run permissions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow),
+[rerun behavior](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs),
+and [Code Owner protection](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
+
+## Activate and verify
+
+1. Add the secret above and merge/push this workflow to the source `main` branch.
+2. In the source repository, open **Actions → Sync Valkgardr Pages → Run workflow**,
+   select **main**, and run it while signed in as `Xiaohan-Tian`. A manual run
+   copies the selected `main` commit, even if it has not finished publishing yet.
+3. Confirm that destination `main` contains the same commit and files.
+4. The destination currently has Pages disabled. After its first sync, open
+   [destination Pages settings](https://github.com/valkgardr/valkgardr.github.io/settings/pages)
+   and choose **Deploy from a branch → main → / (root) → Save**.
+5. Confirm the destination's Pages deployment succeeds. Subsequent successful
+   source Pages publications trigger the sync automatically.
+
+The workflow depends on the current built-in Pages workflow name and internal
+path. If source publishing moves to a custom workflow, update both the trigger
+and trust checks together. Live authentication and automatic event delivery must
+be verified on GitHub after the secret is configured.

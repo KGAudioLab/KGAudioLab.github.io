@@ -15,3 +15,7 @@ Both InstVELA demos download models from the public
 [Hugging Face repository](https://huggingface.co/KGAudioLab/InstVELA-models-onnx)
 without a token. Inference runs in the browser. To update the model revision,
 edit `homepage/instvela-models.js` and rebuild with `node scripts/build-instvela.mjs`.
+
+The [Pages sync setup guide](.github/PAGES_SYNC.md) explains how successful
+publications are mirrored to `valkgardr/valkgardr.github.io`, including token
+permissions and manual-run restrictions.

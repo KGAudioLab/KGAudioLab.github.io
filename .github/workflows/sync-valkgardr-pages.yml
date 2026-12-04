@@ -1,0 +1,56 @@
+name: Sync Valkgardr Pages
+
+on:
+  workflow_run:
+    workflows: [pages build and deployment]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-valkgardr-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # The repository check also disables this workflow in the destination copy.
+    # Check both actors: a rerun retains the original actor's privileges.
+    if: >-
+      github.repository == 'KGAudioLab/KGAudioLab.github.io' &&
+      github.ref == 'refs/heads/main' &&
+      (github.run_attempt == 1 || github.triggering_actor == 'Xiaohan-Tian') &&
+      (
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'dynamic' &&
+          github.event.workflow_run.path == 'dynamic/pages/pages-build-deployment' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          (github.event.workflow_run.run_attempt == 1 ||
+           github.event.workflow_run.triggering_actor.login == 'Xiaohan-Tian')
+        ) ||
+        (
+          github.event_name == 'workflow_dispatch' &&
+          github.actor == 'Xiaohan-Tian' &&
+          github.triggering_actor == 'Xiaohan-Tian'
+        )
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the published commit (or main for a manual run)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push main to Valkgardr Pages
+        env:
+          SYNC_TOKEN: ${{ secrets.VALKGARDR_PAGES_SYNC_TOKEN }}
+          TARGET_REPOSITORY_URL: https://github.com/valkgardr/valkgardr.github.io.git
+        run: bash .github/scripts/sync-pages.sh
