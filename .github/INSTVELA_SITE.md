@@ -84,6 +84,9 @@ Verify **instvela.com** in **valkgardr organization → Settings → Pages**, us
 GitHub's generated TXT record at the domain's DNS provider. Then set the
 **instvela-site repository → Settings → Pages → Custom domain** to `instvela.com`.
 Do not add a `CNAME` file; this site publishes through GitHub Actions.
+After saving the custom domain, run **Deploy InstVELA Pages** again on `main`.
+This rebuilds the temporary asset URLs for the root domain instead of the old
+project-preview prefix. Repeat this deployment if the custom domain changes.
 
 At the authoritative DNS provider, set `@` A records to `185.199.108.153`,
 `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`, and set the `www`

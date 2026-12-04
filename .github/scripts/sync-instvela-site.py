@@ -33,6 +33,8 @@ supports the project preview URL before a custom domain is configured.
 
 Set **Settings → Pages → Source** to **GitHub Actions**. Manage `instvela.com`
 through Pages settings; no `CNAME` file is required.
+After setting or changing the custom domain, run **Deploy InstVELA Pages** again
+so the packaged asset URLs match the new site's base path.
 
 Make app and deployment changes in the upstream source repository. Direct
 commits here stop automatic synchronization so they cannot be overwritten.
