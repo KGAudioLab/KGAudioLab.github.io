@@ -4,6 +4,8 @@
 `KGAudioLab/KGAudioLab.github.io` to `valkgardr/valkgardr.github.io` after GitHub's
 built-in **pages build and deployment** workflow completes successfully.
 It can also be run manually by `Xiaohan-Tian` from `main`.
+GitHub registers the built-in workflow as `pages-build-deployment`; the trigger
+uses that workflow name rather than its human-readable run title.
 
 ## What is synchronized
 

@@ -2,7 +2,8 @@ name: Sync Valkgardr Pages
 
 on:
   workflow_run:
-    workflows: [pages build and deployment]
+    # GitHub registers this name; its run title is "pages build and deployment".
+    workflows: [pages-build-deployment]
     types: [completed]
     branches: [main]
   workflow_dispatch:
