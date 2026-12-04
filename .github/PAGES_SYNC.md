@@ -16,6 +16,12 @@ tags, repository settings, Actions secrets, and untracked local files are not
 copied. The source-repository check makes the copied sync workflow inert in the
 destination, so publishing the mirror cannot create a sync loop.
 
+`deploy-valkgardr-pages.yml` handles destination hosting: a push to the mirrored
+`main` packages the static site and deploys it with GitHub's official Pages
+actions. Its repository guard disables it in KGAudioLab. Manual deployment and
+reruns require `Xiaohan-Tian`. Deployment uses the destination's built-in
+`GITHUB_TOKEN`; the sync token needs no extra permissions.
+
 The first push creates `main` in the empty destination. Later pushes are fast
 forwards or no-ops. No history is force-pushed or deleted. Keep the destination
 as a mirror: commits made only there will cause the sync to fail rather than
@@ -118,11 +124,46 @@ and [Code Owner protection](https://docs.github.com/en/repositories/managing-you
    select **main**, and run it while signed in as `Xiaohan-Tian`. A manual run
    copies the selected `main` commit, even if it has not finished publishing yet.
 3. Confirm that destination `main` contains the same commit and files.
-4. The destination currently has Pages disabled. After its first sync, open
+4. After the deployment workflow has been synced, open
    [destination Pages settings](https://github.com/valkgardr/valkgardr.github.io/settings/pages)
-   and choose **Deploy from a branch → main → / (root) → Save**.
-5. Confirm the destination's Pages deployment succeeds. Subsequent successful
-   source Pages publications trigger the sync automatically.
+   and select **Build and deployment → Source → GitHub Actions**. Do not create
+   an additional starter workflow or edit files directly in the destination.
+   Keep the KGAudioLab source repository's Pages publishing source unchanged.
+5. In the destination, open **Actions → Deploy Valkgardr Pages → Run workflow**,
+   select **main**, and run it as `Xiaohan-Tian`. Confirm both **build** and
+   **deploy** succeed and verify `https://valkgardr.github.io/`.
+6. Subsequent successful source Pages publications trigger the sync; its push to
+   destination `main` triggers deployment automatically. A first deployment
+   attempt before switching the destination setting may fail; start a new run
+   after selecting **GitHub Actions**.
+
+## Custom domain without diverging the mirror
+
+Use the destination's Pages settings to manage `valkgardr.com` after switching
+its source to **GitHub Actions**. With Actions publishing, GitHub does not create
+a `CNAME` file or commit when you save a custom domain. Do not add a `CNAME` file
+to either repository for this configuration.
+
+1. Under the **valkgardr organization → Settings → Pages**, verify ownership of
+   `valkgardr.com` by adding the generated TXT record at your DNS provider.
+2. Under the **destination repository → Settings → Pages → Custom domain**, enter
+   `valkgardr.com` and save.
+3. At the authoritative DNS provider (GoDaddy if you use its nameservers), set
+   the apex `@` A records to `185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153`, and `185.199.111.153`. Set the `www` CNAME record to
+   `valkgardr.github.io`. Replace conflicting web-hosting records while retaining
+   unrelated records such as email MX and TXT records.
+4. Wait for GitHub's DNS check and certificate provisioning, then enable
+   **Enforce HTTPS**. Confirm the homepage and `/kgstudio/` and `/instvela/` paths
+   work on the custom domain. Start a new destination deployment if necessary.
+
+If a destination-only `CNAME` commit was already created before switching to
+Actions, stop and reconcile that commit before the next sync; the sync will not
+force-push over it.
+
+[GitHub's custom Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages),
+[custom-domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
+and [organization domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
 
 The workflow depends on the current built-in Pages workflow name and internal
 path. If source publishing moves to a custom workflow, update both the trigger
