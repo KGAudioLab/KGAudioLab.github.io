@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e1e1e">
-  <title>KGAudioLab — Ideas into music.</title>
-  <meta name="description" content="Meet K.G.Studio and InstVELA. An independent audio lab building a browser-based music studio and expressive virtual instruments.">
+  <title>Valkgardr Audio Lab — Ideas into music.</title>
+  <meta name="description" content="Meet KGStudio and InstVELA from Valkgardr Audio Lab. An independent audio lab building a browser-based music studio and expressive virtual instruments.">
   <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
   <link rel="stylesheet" href="./homepage/style.css">
   <script type="module" src="./homepage/site.js"></script>
 </head>
@@ -25,7 +26,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#home" aria-label="KGAudioLab, home"><img src="./kgstudio/logo-kgaudiolab.png" width="34" height="34" alt=""><span>KGAudioLab<span class="brand-period">.</span></span></a>
+      <a class="brand" href="#home" aria-label="Valkgardr Audio Lab, home"><img src="./homepage/assets/valkgardr-logo.png" width="34" height="34" alt=""><span class="brand-name"><span>Val<span class="brand-accent">kg</span>ardr</span><span class="brand-accent">Audio Lab</span></span></a>
       <nav class="top-links" aria-label="Main navigation">
         <a href="https://github.com/KGAudioLab" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
         <a href="https://huggingface.co/KGAudioLab" target="_blank" rel="noopener noreferrer">Hugging Face<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
@@ -36,7 +37,7 @@
 
   <nav class="section-nav" aria-label="Page sections">
     <a href="#home" aria-label="Introduction" aria-current="location"><span class="dot-label">Introduction</span></a>
-    <a href="#studio" aria-label="K.G.Studio"><span class="dot-label">K.G.Studio</span></a>
+    <a href="#studio" aria-label="KGStudio"><span class="dot-label">KGStudio</span></a>
     <a href="#instvela" aria-label="InstVELA"><span class="dot-label">InstVELA</span></a>
     <a href="#about" aria-label="About the lab"><span class="dot-label">The lab</span></a>
   </nav>
@@ -48,7 +49,7 @@
         <h1 id="hero-title">Ideas into music.<br><span>Make it yours.</span></h1>
         <p class="hero-description">A studio powered by AI agents. Expressive AI instruments.<br class="desktop-break"> Compose, arrange, and bring your ideas to life — right in your browser.</p>
         <div class="actions hero-actions">
-          <a class="button button-primary" href="#studio">Explore K.G.Studio<svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="button button-primary" href="#studio">Explore KGStudio<svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
           <a class="text-link" href="#instvela">Meet InstVELA<svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
         </div>
       </div>
@@ -61,14 +62,14 @@
     <section class="page-section product-section" id="studio" aria-labelledby="studio-title">
       <div class="container">
         <div class="product-intro" data-reveal>
-          <div class="product-logo"><img src="./kgstudio/logo.png" width="224" height="224" alt="K.G.Studio logo" decoding="async"></div>
+          <div class="product-logo"><img src="./homepage/assets/valkgardr-logo.png" width="224" height="224" alt="KGStudio logo" decoding="async"></div>
           <div class="product-copy">
             <p class="eyebrow">01 <span class="eyebrow-divider">/</span> The studio</p>
-            <h2 id="studio-title">K.G.Studio</h2>
+            <h2 id="studio-title"><strong><span class="brand-accent">KG</span>Studio</strong> <span class="studio-attribution">by Val<span class="brand-accent">kg</span>ardr</span></h2>
             <p class="product-tagline">Your ideas deserve a place to play.</p>
             <p class="product-description">A music studio that lives in your browser. Compose in the piano roll, arrange your tracks, and shape your sound — with an AI music assistant to help you find the next note.</p>
             <div class="actions">
-              <a class="button button-primary" href="./kgstudio/">Open K.G.Studio<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a class="button button-primary" href="./kgstudio/">Open KGStudio<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
               <a class="text-link" href="https://github.com/KGAudioLab/K.G.Studio" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
             </div>
           </div>
@@ -76,8 +77,8 @@
         <figure class="studio-showcase" data-reveal>
           <div class="showcase-bar"><span><span class="small-mark"></span>A look inside the studio</span><button class="animation-toggle" type="button" aria-pressed="false" aria-label="Pause studio demo animation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg><span>Pause demo</span></button></div>
           <div class="studio-media">
-            <img id="studio-animation" src="./homepage/assets/kgstudio-demo.gif" width="960" height="540" alt="K.G.Studio in action: composing and arranging music in the piano roll with the integrated AI assistant." loading="lazy" decoding="async">
-            <canvas id="studio-still" hidden role="img" aria-label="Paused frame of the K.G.Studio workflow demo"></canvas>
+            <img id="studio-animation" src="./homepage/assets/kgstudio-demo.gif" width="960" height="540" alt="KGStudio in action: composing and arranging music in the piano roll with the integrated AI assistant." loading="lazy" decoding="async">
+            <canvas id="studio-still" hidden role="img" aria-label="Paused frame of the KGStudio workflow demo"></canvas>
           </div>
           <figcaption><span>From a first idea to a full arrangement.</span><span>Compose. Arrange. Explore.</span></figcaption>
         </figure>
@@ -90,7 +91,7 @@
           <div class="product-logo instvela-logo"><img src="./instvela/logo.png" width="224" height="224" alt="InstVELA logo" loading="lazy" decoding="async"></div>
           <div class="product-copy">
             <p class="eyebrow">02 <span class="eyebrow-divider">/</span> The instrument</p>
-            <div class="product-title-row"><h2 id="instvela-title">InstVELA</h2><span class="release-label">M01Preview</span></div>
+            <div class="product-title-row"><h2 id="instvela-title"><strong>InstVELA</strong></h2><span class="release-label">M01Preview</span></div>
             <p class="product-tagline">Write the notes. Hear a performance.</p>
             <p class="product-description">Turn MIDI into expressive string audio, with natural pitch movement and evolving dynamics. Discover violin, viola, cello, and double bass — rendered on your own device.</p>
             <div class="actions">
@@ -129,13 +130,13 @@
       <div class="container about-content">
         <div class="about-heading" data-reveal><p class="eyebrow">A note from the lab</p><h2 id="about-title">Driven by curiosity.<br>Grounded in music.</h2></div>
         <div class="about-copy" data-reveal>
-          <p>KGAudioLab is an independent audio development lab exploring the meeting point of music, software, and machine learning.</p>
+          <p>Valkgardr Audio Lab is an independent audio development lab exploring the meeting point of music, software, and machine learning.</p>
           <p>Music-making should be open to everyone: easy to begin, quick to explore, and rich in possibilities. We’re building a place to sketch, compose, arrange, and refine ideas directly in the browser, with minimal setup. AI agents support the creative process, while AI instruments bring static MIDI to life as vivid, expressive performances with a human touch.</p>
           <p>Our vision is local by default and open by design: your creative work stays on your device, with tools and models anyone can understand, adapt, and build on.</p>
           <div class="about-links"><a class="text-link" href="https://github.com/KGAudioLab" target="_blank" rel="noopener noreferrer">Find us on GitHub<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a><a class="text-link" href="https://huggingface.co/KGAudioLab" target="_blank" rel="noopener noreferrer">Our work on Hugging Face<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div>
         </div>
       </div>
-      <footer class="container footer"><a class="brand footer-brand" href="#home"><img src="./kgstudio/logo-kgaudiolab.png" width="28" height="28" alt=""><span>KGAudioLab<span class="brand-period">.</span></span></a><p>© <span id="year">2026</span> Xiaohan Tian · KGAudioLab</p><a class="back-top" href="#home">Back to top<svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a></footer>
+      <footer class="container footer"><a class="brand footer-brand" href="#home" aria-label="Valkgardr Audio Lab, home"><img src="./homepage/assets/valkgardr-logo.png" width="28" height="28" alt=""><span class="brand-name"><span>Val<span class="brand-accent">kg</span>ardr</span><span class="brand-accent">Audio Lab</span></span></a><p>© <span id="year">2026</span> Xiaohan Tian · Valkgardr Audio Lab</p><a class="back-top" href="#home">Back to top<svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a></footer>
     </section>
   </main>
 </body>

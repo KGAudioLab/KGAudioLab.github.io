@@ -1,8 +1,8 @@
-# KGAudioLab
+# Valkgardr Audio Lab
 
-The KGAudioLab homepage and static browser apps:
+The Valkgardr Audio Lab homepage and static browser apps:
 
-- `/kgstudio/` — K.G.Studio
+- `/kgstudio/` — KGStudio by Valkgardr
 - `/instvela/` — InstVELA M01Preview
 
 The homepage is plain HTML, CSS, and JavaScript. Its source lives in `index.html`

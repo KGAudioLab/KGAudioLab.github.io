@@ -36,8 +36,9 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
 .topbar.is-scrolled { border-bottom-color: var(--line); }
 .topbar-inner { height: 100%; width: min(1344px, calc(100% - 96px)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 16px; font-weight: 600; letter-spacing: -.035em; white-space: nowrap; }
-.brand img { display: block; border-radius: 8px; }
-.brand-period { color: var(--accent); }
+.brand img { display: block; flex-shrink: 0; border-radius: 8px; }
+.brand-name { display: flex; flex-direction: column; gap: 2px; line-height: 1.12; }
+.brand-accent { color: var(--accent); }
 .top-links { display: flex; align-items: center; gap: 30px; font-size: 13px; }
 .top-links a { display: inline-flex; align-items: center; gap: 7px; color: #bcbcbc; padding-block: 10px; transition: color .2s; }
 .top-links a:hover { color: var(--fg); }
@@ -89,6 +90,7 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
 .product-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .instvela-logo { padding: 13px; background: #000; }
 .product-copy h2 { margin: 14px 0 7px; color: var(--fg); font-size: clamp(42px, 4.7vw, 58px); line-height: 1.1; font-weight: 500; letter-spacing: -.045em; }
+.studio-attribution { display: inline-block; }
 .product-tagline { margin: 11px 0 12px; font-size: 19px; line-height: 1.5; letter-spacing: -.025em; color: #ddd; }
 .product-description { max-width: 650px; margin: 0; font-size: 15px; line-height: 1.8; color: var(--muted); }
 .product-title-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
