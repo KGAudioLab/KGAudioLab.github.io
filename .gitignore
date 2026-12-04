@@ -8,3 +8,6 @@
 
 # Vite's checkout-local dependency cache.
 /node_modules/
+
+# Python deployment checks.
+__pycache__/

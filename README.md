@@ -19,3 +19,7 @@ edit `homepage/instvela-models.js` and rebuild with `node scripts/build-instvela
 The [Pages sync setup guide](.github/PAGES_SYNC.md) explains how successful
 publications are mirrored to `valkgardr/valkgardr.github.io`, including token
 permissions and manual-run restrictions.
+
+The [InstVELA site guide](.github/INSTVELA_SITE.md) describes how successful
+Valkgardr homepage publications export the instrument to `valkgardr/instvela-site`
+for deployment at `instvela.com`.
