@@ -42,6 +42,8 @@ jobs:
       )
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # Store the token only here; configure this environment to allow main only.
+    environment: valkgardr-pages-sync
     steps:
       - name: Check out the published commit (or main for a manual run)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

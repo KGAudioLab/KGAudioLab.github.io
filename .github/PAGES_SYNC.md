@@ -45,7 +45,7 @@ repository.
 6. Generate the token. If approval is pending, a Valkgardr organization owner
    must approve it under **Organization Settings → Personal access tokens →
    Pending requests**. Owners' own requests are automatically approved.
-7. Copy the token directly into the source repository secret described below.
+7. Copy the token directly into the source environment secret described below.
    Do not put it in a file, Git remote, repository variable, or chat.
 
 If `valkgardr` is absent from the resource-owner selector, check your organization
@@ -54,17 +54,29 @@ membership and its fine-grained token policy. Rotate the secret before expiratio
 [GitHub's token setup guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 and [permission reference](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens).
 
-## Store the secret in the source repository
+## Store the secret in a protected source environment
 
-1. Open [source Actions secrets](https://github.com/KGAudioLab/KGAudioLab.github.io/settings/secrets/actions).
-2. Choose **New repository secret**.
-3. Name it **`VALKGARDR_PAGES_SYNC_TOKEN`** and paste the token as its value.
+1. Open [source environments](https://github.com/KGAudioLab/KGAudioLab.github.io/settings/environments).
+2. Create or open **`valkgardr-pages-sync`**.
+3. Under **Deployment branches and tags**, select **Selected branches and tags**.
+   Add a rule with **Ref type: Branch** and **Name pattern: main**. Do not add
+   other branches or tag rules.
+4. Under **Environment secrets**, choose **Add secret**. Name it
+   **`VALKGARDR_PAGES_SYNC_TOKEN`** and paste the token as its value.
+5. Leave required reviewers and wait timers disabled so legitimate automatic
+   syncs do not need a human approval each time.
+
+Use an environment secret, not a repository-level secret. A repository-level
+secret would also be available to workflows modified on other branches. Do not
+keep a repository- or organization-level duplicate of this token in the source.
 
 The workflow exposes this encrypted Actions secret as the `SYNC_TOKEN`
-environment variable only in the push step. A shell variable on your laptop
+environment variable only in the push step. The environment's main-only rule
+prevents modified workflows on other branches from accessing it. A shell variable on your laptop
 does not become available on a GitHub-hosted runner.
 
 [GitHub's Actions secrets guide](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+See also [GitHub's environment protection guide](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 
 ## Trigger and access restrictions
 
@@ -85,8 +97,9 @@ Another user with write access can request a run, but the sync job will be
 **skipped** and will not access the token. Administrators or people who can change
 the workflow can change these checks; YAML cannot revoke their repository rights.
 
-For the restriction to remain enforceable, limit source repository administrator
-and bypass access to trusted owners. Protect `main` through **Settings → Rules →
+For the restriction to remain enforceable, configure the main-only environment
+rule above and limit source repository administrator and bypass access to trusted
+owners. Protect `main` through **Settings → Rules →
 Rulesets** (or branch protection), require pull requests and Code Owner review,
 and do not grant other users bypass rights. The included `CODEOWNERS` assigns
 `.github/` to `Xiaohan-Tian`; it takes effect only when Code Owner review is
